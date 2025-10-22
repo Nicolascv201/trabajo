@@ -1,0 +1,100 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      <div class="title-with-logo">
+        <img src="assets/icon/logo-AIEP-azul.jpg" alt="AIEP" />
+        <span>{{ isEdit ? 'Editar Tarea' : 'Nueva Tarea' }}</span>
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>{{ isEdit ? 'Editar Tarea' : 'Crear Nueva Tarea' }}</h2>
+      <ion-button fill="clear" (click)="dismiss()">
+        <ion-icon name="close-outline"></ion-icon>
+      </ion-button>
+    </div>
+
+    <form (ngSubmit)="saveTask()" #taskForm="ngForm">
+      <div class="form-section">
+        <ion-item>
+          <ion-label position="stacked">Título</ion-label>
+          <ion-input 
+            [(ngModel)]="taskData.title" 
+            name="title" 
+            required 
+            placeholder="Ingresa el título de la tarea">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Descripción</ion-label>
+          <ion-textarea 
+            [(ngModel)]="taskData.description" 
+            name="description" 
+            rows="3"
+            placeholder="Describe los detalles de la tarea">
+          </ion-textarea>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Categoría</ion-label>
+          <ion-select 
+            [(ngModel)]="taskData.category" 
+            name="category" 
+            placeholder="Selecciona una categoría">
+            <ion-select-option value="personal">Personal</ion-select-option>
+            <ion-select-option value="trabajo">Trabajo</ion-select-option>
+            <ion-select-option value="estudio">Estudio</ion-select-option>
+            <ion-select-option value="hogar">Hogar</ion-select-option>
+            <ion-select-option value="salud">Salud</ion-select-option>
+            <ion-select-option value="otros">Otros</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item lines="none">
+          <ion-label position="stacked">Prioridad</ion-label>
+          <div class="priority-chips">
+            <div 
+              class="priority-chip baja" 
+              [class.selected]="taskData.priority === 'baja'"
+              (click)="setPriority('baja')">
+              Baja
+            </div>
+            <div 
+              class="priority-chip media" 
+              [class.selected]="taskData.priority === 'media'"
+              (click)="setPriority('media')">
+              Media
+            </div>
+            <div 
+              class="priority-chip alta" 
+              [class.selected]="taskData.priority === 'alta'"
+              (click)="setPriority('alta')">
+              Alta
+            </div>
+          </div>
+        </ion-item>
+      </div>
+
+      <div class="action-buttons">
+        <ion-button 
+          type="button" 
+          fill="outline" 
+          class="cancel-btn"
+          (click)="dismiss()">
+          Cancelar
+        </ion-button>
+        <ion-button 
+          type="submit" 
+          class="save-btn"
+          [disabled]="!taskForm.form.valid">
+          {{ isEdit ? 'Actualizar' : 'Crear' }}
+        </ion-button>
+      </div>
+    </form>
+  </div>
+</ion-content>

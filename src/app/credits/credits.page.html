@@ -1,0 +1,146 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      <div class="title-with-logo">
+        <img src="assets/icon/logo-AIEP-azul.jpg" alt="AIEP" />
+        <span>Créditos</span>
+      </div>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="dismiss()">
+        <ion-icon name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="credits-container">
+    <!-- Logo AIEP -->
+    <div class="logo-section">
+      <div class="aiep-logo">
+        <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="58" fill="#0066CC" stroke="#004499" stroke-width="4"/>
+          <text x="60" y="45" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="24" font-weight="bold">AIEP</text>
+          <text x="60" y="75" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="12">Instituto</text>
+          <text x="60" y="88" text-anchor="middle" fill="white" font-family="Arial, sans-serif" font-size="12">Profesional</text>
+        </svg>
+      </div>
+      <h1>ToDo App</h1>
+      <p class="subtitle">Organizador Personal de Tareas</p>
+    </div>
+
+    <!-- Información del proyecto -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="information-circle-outline"></ion-icon>
+          Información del Proyecto
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list lines="none">
+          <ion-item>
+            <ion-icon name="school-outline" slot="start" color="primary"></ion-icon>
+            <ion-label>
+              <h3>Asignatura</h3>
+              <p>Taller de App Móviles - PRO401</p>
+            </ion-label>
+          </ion-item>
+          
+          <ion-item>
+            <ion-icon name="calendar-outline" slot="start" color="primary"></ion-icon>
+            <ion-label>
+              <h3>Fecha de Entrega</h3>
+              <p>18 de Octubre de 2025</p>
+            </ion-label>
+          </ion-item>
+          
+          <ion-item>
+            <ion-icon name="code-outline" slot="start" color="primary"></ion-icon>
+            <ion-label>
+              <h3>Tecnologías</h3>
+              <p>Ionic + Angular + SQLite</p>
+            </ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Información del estudiante -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="person-outline"></ion-icon>
+          Desarrollado por
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="student-info">
+          <ion-avatar class="student-avatar">
+            <div class="avatar-placeholder">
+              <ion-icon name="person"></ion-icon>
+            </div>
+          </ion-avatar>
+          <div class="student-details">
+            <h2>[Nombre del Estudiante]</h2>
+            <p>Estudiante de Ingeniería en Informática</p>
+            <ion-chip color="primary">
+              <ion-icon name="school"></ion-icon>
+              <ion-label>AIEP</ion-label>
+            </ion-chip>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Funcionalidades -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="checkmark-circle-outline"></ion-icon>
+          Funcionalidades
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list lines="none">
+          <ion-item>
+            <ion-icon name="add-circle-outline" slot="start" color="success"></ion-icon>
+            <ion-label>Crear nuevas tareas</ion-label>
+          </ion-item>
+          
+          <ion-item>
+            <ion-icon name="list-outline" slot="start" color="success"></ion-icon>
+            <ion-label>Listar y filtrar tareas</ion-label>
+          </ion-item>
+          
+          <ion-item>
+            <ion-icon name="create-outline" slot="start" color="success"></ion-icon>
+            <ion-label>Editar tareas existentes</ion-label>
+          </ion-item>
+          
+          <ion-item>
+            <ion-icon name="checkmark-outline" slot="start" color="success"></ion-icon>
+            <ion-label>Marcar como completadas</ion-label>
+          </ion-item>
+          
+          <ion-item>
+            <ion-icon name="trash-outline" slot="start" color="success"></ion-icon>
+            <ion-label>Eliminar tareas</ion-label>
+          </ion-item>
+          
+          <ion-item>
+            <ion-icon name="save-outline" slot="start" color="success"></ion-icon>
+            <ion-label>Persistencia local con SQLite</ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>© 2025 Instituto Profesional AIEP</p>
+      <p>Desarrollado con ❤️ usando Ionic Framework</p>
+    </div>
+  </div>
+</ion-content>

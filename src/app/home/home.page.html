@@ -1,0 +1,115 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>
+      <div class="title-with-logo">
+        <img src="assets/icon/logo-AIEP-azul.jpg" alt="AIEP" />
+        <span>ToDo App - AIEP</span>
+      </div>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="openCredits()">
+        <ion-icon name="information-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Mis Tareas</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- Filtros -->
+  <ion-segment [(ngModel)]="selectedFilter" (ionChange)="onFilterChange($event)">
+    <ion-segment-button value="all">
+      <ion-label>Todas</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="category">
+      <ion-label>Categoría</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="priority">
+      <ion-label>Prioridad</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <!-- Selector de filtro específico -->
+  <div *ngIf="selectedFilter !== 'all'" class="filter-container">
+    <ion-select 
+      [(ngModel)]="filterValue" 
+      (ionChange)="applyFilter()" 
+      [placeholder]="getFilterPlaceholder()">
+      <ion-select-option *ngFor="let option of getFilterOptions()" [value]="option">
+        {{option}}
+      </ion-select-option>
+    </ion-select>
+  </div>
+
+  <!-- Botón para agregar nueva tarea -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="openTaskModal()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <!-- Lista de tareas -->
+  <ion-list>
+    <div *ngIf="tasks.length === 0" class="empty-state slide-in-up">
+      <div class="empty-icon">
+        <ion-icon name="clipboard-outline" size="large"></ion-icon>
+      </div>
+      <h3>No hay tareas</h3>
+      <p>Agrega tu primera tarea tocando el botón +</p>
+    </div>
+
+    <ion-item-sliding *ngFor="let task of tasks; trackBy: trackByTaskId" class="slide-in-up">
+      <ion-item>
+        <ion-checkbox 
+          slot="start" 
+          [checked]="task.status === 'completada'"
+          (ionChange)="toggleTaskStatus(task)">
+        </ion-checkbox>
+        
+        <ion-label [class.completed]="task.status === 'completada'">
+          <h2>{{task.title}}</h2>
+          <p>{{task.description}}</p>
+          <div class="task-meta">
+            <ion-chip [color]="getCategoryColor(task.category)" size="small">
+              <ion-icon [name]="getCategoryIcon(task.category)"></ion-icon>
+              <ion-label>{{task.category}}</ion-label>
+            </ion-chip>
+            <ion-chip [color]="getPriorityColor(task.priority)" size="small">
+              <ion-icon [name]="getPriorityIcon(task.priority)"></ion-icon>
+              <ion-label>{{task.priority}}</ion-label>
+            </ion-chip>
+          </div>
+        </ion-label>
+
+        <div class="action-buttons" slot="end">
+          <ion-button 
+            fill="clear" 
+            size="small"
+            (click)="editTask(task)">
+            <ion-icon name="create-outline"></ion-icon>
+          </ion-button>
+          
+          <ion-button 
+            fill="clear" 
+            size="small"
+            color="danger"
+            (click)="deleteTask(task)">
+            <ion-icon name="trash-outline"></ion-icon>
+          </ion-button>
+        </div>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option color="danger" (click)="deleteTask(task)">
+          <ion-icon name="trash-outline"></ion-icon>
+          Eliminar
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+</ion-content>

@@ -1,0 +1,204 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/* Estilos globales personalizados */
+* {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Forzar color oscuro para ion-select globalmente */
+ion-select {
+  --color: #000000 !important;
+  --placeholder-color: #666666 !important;
+  color: #000000 !important;
+}
+
+ion-select .select-text {
+  color: #000000 !important;
+}
+
+ion-select .select-placeholder {
+  color: #666666 !important;
+}
+
+/* Animaciones suaves */
+ion-item, ion-button, ion-chip, ion-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Efectos hover para botones */
+ion-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Estilo para cards con efecto glassmorphism */
+ion-card {
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* Gradiente de fondo para la app */
+ion-content {
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Estilo para el header con gradiente */
+ion-header ion-toolbar {
+  --background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  --color: white;
+}
+
+/* Chips con estilo moderno */
+ion-chip {
+  border-radius: 20px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Botones flotantes con sombra */
+ion-fab-button {
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+  transition: all 0.3s ease;
+}
+
+ion-fab-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6);
+}
+
+/* Items de lista con estilo moderno */
+ion-item {
+  --background: rgba(255, 255, 255, 0.95);
+  --border-radius: 12px;
+  margin: 8px 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Segmentos con estilo personalizado */
+ion-segment {
+  --background: rgba(255, 255, 255, 0.9);
+  border-radius: 25px;
+  padding: 4px;
+  margin: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+ion-segment-button {
+  --color: #667eea;
+  --color-checked: white;
+  --background-checked: linear-gradient(45deg, #667eea, #764ba2);
+  border-radius: 20px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+/* Modales con backdrop blur */
+ion-modal {
+  --backdrop-opacity: 0.6;
+}
+
+ion-modal .modal-wrapper {
+  border-radius: 20px 20px 0 0;
+  overflow: hidden;
+}
+
+/* Toasts con estilo moderno */
+ion-toast {
+  --border-radius: 12px;
+  --box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(102, 126, 234, 0.6);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(102, 126, 234, 0.8);
+}
+
+/* Animación de entrada para elementos */
+@keyframes slideInUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.slide-in-up {
+  animation: slideInUp 0.4s ease-out;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  ion-item {
+    margin: 4px 8px;
+  }
+  
+  ion-segment {
+    margin: 8px;
+  }
+}
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import "@ionic/angular/css/palettes/dark.system.css";
+
+/* Ocultar overlay de webpack-dev-server en desarrollo */
+#webpack-dev-server-client-overlay,
+#webpack-dev-server-client-overlay * {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
