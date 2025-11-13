@@ -1,0 +1,7 @@
+{
+  "name": "CtrlPersonAPP",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
